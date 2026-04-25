@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  --animate-float: float 4s ease-in-out infinite;
+}
+@import "tailwindcss";
+@layer base {
+  /* Set base body styles */
+  body {
+    @apply font-sans bg-zinc-950 text-white antialiased;
+  }
+
+  /* Global Heading Styles */
+  h1 {
+    @apply text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight mb-6;
+  }
+
+  h2 {
+    @apply text-xl md:text-2xl font-semibold mb-6;
+  }
+  
+  h3 {
+    @apply text-lg md:text-xl font-semibold mb-4;
+  }
+
+  /* Global Paragraph Styles */
+  p {
+    @apply text-zinc-300 text-sm md:text-base leading-relaxed;
+  }
+}
+
+@layer components {
+  /* Reusable class for Eyebrow text */
+  .text-eyebrow {
+    @apply text-[11px] font-semibold tracking-[0.4em] uppercase text-emerald-400;
+  }
+
+  /* Reusable class for small detail text */
+  .text-detail {
+    @apply text-xs text-zinc-400;
+  }
+  
+  /* Reusable class for bullet lists */
+  .list-standard {
+    @apply space-y-3 text-sm text-zinc-300;
+  }
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: white !important;
+  color: #18181b !important; /* Tailwind's zinc-900 */
+}
+
+h1, h2, h3, h4 { font-family: "Playfair Display", serif;
+  font-family: "Playfair Display", serif !important;
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-outline-slate {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(148, 163, 184, 0.95); /* approx slate-400 */
+  }
+}
